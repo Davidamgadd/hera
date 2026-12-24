@@ -1,0 +1,2 @@
+S=$1; name=$2; src=$3; f0=$4; f1=$5
+ffmpeg -v error -y -i $S/src/${src}c.mp4 -vf "trim=start_frame=$f0:end_frame=$f1,setpts=PTS-STARTPTS,minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none" -c:v libx264 -crf 10 -preset fast $S/interp/$name.mp4 && echo "$name $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $S/interp/$name.mp4)"
